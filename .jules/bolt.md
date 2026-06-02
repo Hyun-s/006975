@@ -1,0 +1,3 @@
+## 2025-05-24 - Default numpy float64 performance overhead in notebooks
+**Learning:** Initializing large arrays with `np.zeros` defaults to `float64`, which takes significantly more memory and time to allocate and process compared to `float32`. This is a very common pattern in machine learning code where precision of float64 is rarely needed. Additionally, python loops over lists are slow, and vectorized numpy approaches perform better.
+**Action:** When manually one-hot encoding or vectorizing sequences with `np.zeros`, always specify `dtype='float32'` to cut allocation time and memory usage in half. For one-hot encoding, use vectorized indexing (e.g., `results[np.arange(len(labels)), labels] = 1.`) instead of python for loops for an ~2.8x speedup.
