@@ -1,0 +1,3 @@
+## 2024-05-16 - Memory Optimizations in Numpy Arrays
+**Learning:** Defaulting to `float64` when initializing large arrays with `np.zeros` or `np.ones` is a significant memory bottleneck, especially considering that subsequent DL operations usually operate on `float32`. Furthermore, standard Python `for` loops for operations like one-hot encoding on large datasets add significant CPU overhead that can be optimized using vectorized NumPy assignment (`results[np.arange(len(labels)), labels] = 1.`).
+**Action:** Always specify `dtype='float32'` when allocating arrays via `np.zeros` or `np.ones` for DL operations. Always check whether dataset preparation loops can be vectorized with NumPy indexing instead of iterating over rows via Python `for` loops.
