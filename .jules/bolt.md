@@ -1,0 +1,3 @@
+## 2024-05-24 - Default float64 in Notebooks
+**Learning:** Initializing large arrays with `np.zeros` inside notebooks without specifying a dtype defaults to `float64`, consuming double memory which causes slower array filling for multi-hot/one-hot encoding. Additionally, python `for` loops are unnecessarily slow when one-hot encoding can use `np.arange` and direct NumPy indexing.
+**Action:** When working on data processing notebooks, immediately identify and replace large `np.zeros` initializations by appending `dtype='float32'`. Also, refactor one-hot encoding loops into `arr[np.arange(len(labels)), labels] = 1.` for rapid vectorization.
