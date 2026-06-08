@@ -1,0 +1,3 @@
+## 2024-06-08 - Default float64 in np.zeros wastes memory and time
+**Learning:** Initializing large multi-hot or one-hot arrays using `np.zeros` without specifying `dtype` defaults to `float64`. This doubles memory usage compared to `float32` and takes longer to allocate, which is inefficient for neural network inputs where `float32` is usually standard. Additionally, using Python `for` loops for these encodings is a significant bottleneck compared to vectorized NumPy indexing.
+**Action:** When creating one-hot or multi-hot arrays in NumPy, always explicitly use `dtype='float32'` and vectorize the assignment using advanced indexing (e.g., `results[np.arange(len(labels)), labels] = 1.`) instead of a Python `for` loop.
